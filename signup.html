@@ -60,6 +60,43 @@
             justify-content: center;
             margin: 16px auto 0 auto;
         }
+
+        .signup__tag_input_row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .signup__tag_input_row .form__input {
+            flex: 1;
+        }
+
+        .signup__tag_add_btn {
+            padding: 0 16px;
+            border-radius: 8px;
+            border: 1px solid var(--color-gray-200);
+            background-color: #000000;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .signup__tag_chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 10px 8px 13px;
+            border-radius: 20px;
+            background-color: #000000;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            margin: 0 8px 8px 0;
+        }
+
+        .signup__tag_chip_remove {
+            cursor: pointer;
+            opacity: 0.8;
+        }
     </style>
 </head>
 <body>
@@ -131,13 +168,48 @@
                     <div class="form__desc" id="signupPasswordMsg" style="display: none; color: var(--color-error); margin-top: 6px;"></div>
                 </div>
 
+                <!--
+                ▣ 순서 변경(2026-07-24, 누나 피드백 반영): 생년월일 → 약관동의 → 성별 → 관심사.
+                  이 순서가 "캐묻는 느낌"이 덜하다는 의견 반영.
+                  또한 "왜 필요한지 설명 화면"을 별도 페이지로 만들지 않고, 핀터레스트 방식처럼
+                  입력 필드 바로 아래 짧은 설명 문구로 대체해 페이지 수·개발시간·가입 이탈을 줄임.
+
+                ▣ (2026-07-24, 회원가입 및 온보딩 질문 인덱싱 제안 v1.1 반영)
+                  생년월일은 "선택/조건부"로 완화 — 가입 완료 조건에서 제외하고 건너뛰기 허용.
+                  단, 입력한 경우에는 만 14세 미만 가입 차단 검증은 그대로 적용.
+                -->
                 <div class="form__group">
-                    <label class="form__label" style="font-weight: 700; font-size: 16px;">성별</label>
+                    <label class="form__label">생년월일 <span style="font-weight: 400; color: var(--color-text-muted); font-size: 12px;">(선택)</span></label>
+                    <div id="signupBirthdateRow" onclick="document.getElementById('signupBirthdateInput').showPicker ? document.getElementById('signupBirthdateInput').showPicker() : document.getElementById('signupBirthdateInput').click();" style="display: flex; align-items: center; justify-content: space-between; padding: 13px; border: 1px solid var(--color-gray-200); border-radius: 4px; cursor: pointer;">
+                        <span id="signupBirthdateLabel" style="font-size: 14px; color: var(--color-text-muted);">생년월일 선택 (건너뛰기 가능)</span>
+                        <img src="./assets/images/icon_keyboard_arrow_down_32dp_dark.svg" width="16" height="16">
+                    </div>
+                    <input type="date" id="signupBirthdateInput" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" max="9999-12-31" onchange="updateBirthdateLabel(this.value)">
+                    <div class="form__desc" style="margin-top: 6px;">입력하면 나이 확인(만 14세 미만 가입 불가) 용도로만 사용하고 프로필에는 공개되지 않아요. 나중에 마이스위트에서 입력해도 괜찮아요.</div>
+                </div>
+
+                <div class="form__group" style="margin-top: 24px;">
+                    <div class="form__heading" style="margin-bottom: 8px;">약관 동의</div>
+                    <label style="display: flex; align-items: center; gap: 10px; padding: 10px 0; cursor: pointer;">
+                        <input type="checkbox" id="agreeTermsCheckbox" style="width: 16px; height: 16px; flex-shrink: 0;">
+                        <span style="font-size: 14px;">[필수] 이용약관 동의 <a href="./terms.html" style="color: var(--color-text-muted); text-decoration: underline;" onclick="event.stopPropagation();">보기</a></span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 10px; padding: 10px 0; cursor: pointer;">
+                        <input type="checkbox" id="agreePrivacyCheckbox" style="width: 16px; height: 16px; flex-shrink: 0;">
+                        <span style="font-size: 14px;">[필수] 개인정보 수집·이용 동의 <a href="./privacy.html" style="color: var(--color-text-muted); text-decoration: underline;" onclick="event.stopPropagation();">보기</a></span>
+                    </label>
+                    <div class="form__desc" id="signupAgreeMsg" style="display: none; color: var(--color-error); margin-top: 6px;">필수 약관에 모두 동의해주세요.</div>
+                </div>
+
+                <!-- ▣ (v1.1 반영) 기본 선택값을 두지 않아 "미입력"이 실제 기본 상태가 되도록 함 -->
+                <div class="form__group" style="margin-top: 24px;">
+                    <label class="form__label" style="font-weight: 700; font-size: 16px;">성별 <span style="font-weight: 400; color: var(--color-text-muted); font-size: 12px;">(선택)</span></label>
                     <div class="signup__gender_row" id="signupGenderRow">
-                        <div class="signup__pill_btn signup__pill_btn_active" onclick="selectPill(this, 'signupGenderRow')">남성</div>
+                        <div class="signup__pill_btn" onclick="selectPill(this, 'signupGenderRow')">남성</div>
                         <div class="signup__pill_btn" onclick="selectPill(this, 'signupGenderRow')">여성</div>
                         <div class="signup__pill_btn" onclick="selectPill(this, 'signupGenderRow')">공개안함</div>
                     </div>
+                    <div class="form__desc" style="margin-top: 6px;">선택하지 않아도 가입할 수 있어요. 더 잘 맞는 인맥을 추천하는 데 활용하고, 프로필에서 언제든 바꿀 수 있어요.</div>
                 </div>
 
                 <div class="form__group">
@@ -148,27 +220,58 @@
                     </div>
                 </div>
 
-                <div class="form__group">
-                    <label class="form__label">생년월일</label>
-                    <div id="signupBirthdateRow" onclick="document.getElementById('signupBirthdateInput').showPicker ? document.getElementById('signupBirthdateInput').showPicker() : document.getElementById('signupBirthdateInput').click();" style="display: flex; align-items: center; justify-content: space-between; padding: 13px; border: 1px solid var(--color-gray-200); border-radius: 4px; cursor: pointer;">
-                        <span id="signupBirthdateLabel" style="font-size: 14px; color: var(--color-text-muted);">생년월일 선택</span>
-                        <img src="./assets/images/icon_keyboard_arrow_down_32dp_dark.svg" width="16" height="16">
+                <!--
+                ▣ (2026-07-24, 회원가입 및 온보딩 질문 인덱싱 제안 v1.1 반영)
+                  Q1~Q4 온보딩 질문. 공통 원칙: 모두 "선택 권장", 자신의 표현으로 자유 입력이
+                  우선이며(칩은 보조 수단), 건너뛰기 가능, 가입 완료 조건으로 쓰지 않음.
+                  미입력은 오류가 아니라 정상 상태로 처리 — 이후 마이스위트·리나 강 대화에서 보완 가능.
+                -->
+                <div class="form__group" style="margin-top: 40px;">
+                    <div class="form__heading">Q1. 관심 있는 분야는 무엇인가요? <span style="font-weight: 400; color: var(--color-text-muted); font-size: 12px;">(선택, 최대 3개)</span></div>
+                    <div class="form__desc" style="margin-bottom: 12px;">자신의 표현으로 자유롭게 입력해주세요. 건너뛰어도 괜찮아요.</div>
+                    <div class="signup__tag_input_row">
+                        <input class="form__input" type="text" id="signupQ1Input" placeholder="예: 뜨개질, 등산, 재즈 감상" onkeydown="if(event.key==='Enter'){event.preventDefault(); addFreeTag('signupQ1Input','signupQ1Row',3);}">
+                        <button type="button" class="signup__tag_add_btn" onclick="addFreeTag('signupQ1Input','signupQ1Row',3);">추가</button>
                     </div>
-                    <input type="date" id="signupBirthdateInput" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" max="9999-12-31" onchange="updateBirthdateLabel(this.value)">
+                    <div id="signupQ1Row" style="margin-top: 10px;"></div>
+                    <div style="font-size: 13px; font-weight: 600; margin: 12px 0 8px 0; color: var(--color-text-muted);">또는 인기 관심 주제에서 골라보세요</div>
+                    <div>
+                        <span class="signup__chip" onclick="toggleQuickChip(this, 'signupQ1Row', 3)">음악</span>
+                        <span class="signup__chip" onclick="toggleQuickChip(this, 'signupQ1Row', 3)">댄스</span>
+                        <span class="signup__chip" onclick="toggleQuickChip(this, 'signupQ1Row', 3)">일상</span>
+                        <span class="signup__chip" onclick="toggleQuickChip(this, 'signupQ1Row', 3)">게임</span>
+                        <span class="signup__chip" onclick="toggleQuickChip(this, 'signupQ1Row', 3)">스포츠</span>
+                    </div>
                 </div>
 
-                <div class="form__group" style="margin-top: 40px;">
-                    <div class="form__heading">관심 주제 선택</div>
-                    <div class="form__desc" style="margin-bottom: 16px;">관심 있는 분야를 선택해주세요 (최소 1개)</div>
-                    <div style="font-size: 16px; font-weight: 600; margin-bottom: 8px;">인기 관심 주제</div>
-                    <div id="signupInterestRow">
-                        <span class="signup__chip signup__chip_active" onclick="toggleChip(this)">음악</span>
-                        <span class="signup__chip" onclick="toggleChip(this)">댄스</span>
-                        <span class="signup__chip" onclick="toggleChip(this)">일상</span>
-                        <span class="signup__chip" onclick="toggleChip(this)">게임</span>
-                        <span class="signup__chip" onclick="toggleChip(this)">스포츠</span>
+                <div class="form__group" style="margin-top: 32px;">
+                    <div class="form__heading">Q2. 다른 사람에게 도움을 줄 수 있는 경험이나 기능이 있나요? <span style="font-weight: 400; color: var(--color-text-muted); font-size: 12px;">(선택, 최대 3개)</span></div>
+                    <div class="form__desc" style="margin-bottom: 12px;">자신의 표현으로 자유롭게 입력해주세요. 건너뛰어도 괜찮아요.</div>
+                    <div class="signup__tag_input_row">
+                        <input class="form__input" type="text" id="signupQ2Input" placeholder="예: 엑셀 잘 다뤄요, 이사 도와줄 수 있어요" onkeydown="if(event.key==='Enter'){event.preventDefault(); addFreeTag('signupQ2Input','signupQ2Row',3);}">
+                        <button type="button" class="signup__tag_add_btn" onclick="addFreeTag('signupQ2Input','signupQ2Row',3);">추가</button>
                     </div>
-                    <div class="form__desc" id="signupInterestMsg" style="display:none; color: var(--color-error); margin-top: 8px;">관심 주제를 최소 1개 선택해주세요.</div>
+                    <div id="signupQ2Row" style="margin-top: 10px;"></div>
+                </div>
+
+                <div class="form__group" style="margin-top: 32px;">
+                    <div class="form__heading">Q3. 지금 어떤 도움이나 어떤 분야의 사람이 필요한가요? <span style="font-weight: 400; color: var(--color-text-muted); font-size: 12px;">(선택, 최대 3개)</span></div>
+                    <div class="form__desc" style="margin-bottom: 12px;">자신의 표현으로 자유롭게 입력해주세요. 건너뛰어도 괜찮아요.</div>
+                    <div class="signup__tag_input_row">
+                        <input class="form__input" type="text" id="signupQ3Input" placeholder="예: 창업 선배 조언, 같이 운동할 사람" onkeydown="if(event.key==='Enter'){event.preventDefault(); addFreeTag('signupQ3Input','signupQ3Row',3);}">
+                        <button type="button" class="signup__tag_add_btn" onclick="addFreeTag('signupQ3Input','signupQ3Row',3);">추가</button>
+                    </div>
+                    <div id="signupQ3Row" style="margin-top: 10px;"></div>
+                </div>
+
+                <div class="form__group" style="margin-top: 32px;">
+                    <div class="form__heading">Q4. 붐부밍에서 사람을 만나려는 주된 목적은 무엇인가요? <span style="font-weight: 400; color: var(--color-text-muted); font-size: 12px;">(선택, 1개)</span></div>
+                    <div class="form__desc" style="margin-bottom: 12px;">주된 목적 1개만 자유롭게 입력해주세요. 건너뛰어도 괜찮아요.</div>
+                    <div class="signup__tag_input_row">
+                        <input class="form__input" type="text" id="signupQ4Input" placeholder="예: 취미 친구, 커리어 네트워킹" onkeydown="if(event.key==='Enter'){event.preventDefault(); addFreeTag('signupQ4Input','signupQ4Row',1);}">
+                        <button type="button" class="signup__tag_add_btn" onclick="addFreeTag('signupQ4Input','signupQ4Row',1);">추가</button>
+                    </div>
+                    <div id="signupQ4Row" style="margin-top: 10px;"></div>
                 </div>
 
                 <!-- ▣ AI 데이터 활용 동의 (리나 강 대화 요약·분석 → 매칭 추천에 활용) -->
@@ -239,9 +342,59 @@
         elem.classList.add('signup__pill_btn_active');
     }
 
-    // 관심 주제 — 다중 선택 토글
-    function toggleChip(elem) {
-        elem.classList.toggle('signup__chip_active');
+    // ▣ (v1.1 반영) Q1~Q4 자유 입력 태그 공통 유틸
+    function getTagCount(rowId) {
+        return document.getElementById(rowId).querySelectorAll('.signup__tag_chip').length;
+    }
+
+    function addTagChip(rowId, text, maxCount) {
+        var row = document.getElementById(rowId);
+        if (getTagCount(rowId) >= maxCount) {
+            alert('최대 ' + maxCount + '개까지만 입력할 수 있어요.');
+            return false;
+        }
+        var existing = Array.prototype.map.call(row.querySelectorAll('.signup__tag_chip'), function (c) {
+            return c.getAttribute('data-value');
+        });
+        if (existing.indexOf(text) !== -1) return false;
+
+        var chip = document.createElement('span');
+        chip.className = 'signup__tag_chip';
+        chip.setAttribute('data-value', text);
+        chip.innerHTML = text + ' <span class="signup__tag_chip_remove" onclick="this.parentElement.remove();">✕</span>';
+        row.appendChild(chip);
+        return true;
+    }
+
+    // 자유 텍스트 입력 → 태그로 추가 (Q1~Q4 공통)
+    function addFreeTag(inputId, rowId, maxCount) {
+        var input = document.getElementById(inputId);
+        var value = input.value.trim();
+        if (!value) return;
+        if (addTagChip(rowId, value, maxCount)) {
+            input.value = '';
+        }
+    }
+
+    // 인기 관심 주제 칩(보조 수단) — 선택 시 자유 입력과 같은 태그 목록에 추가/제거
+    function toggleQuickChip(elem, rowId, maxCount) {
+        var text = elem.textContent.trim();
+        var row = document.getElementById(rowId);
+        var existingChip = row.querySelector('.signup__tag_chip[data-value="' + text + '"]');
+        if (existingChip) {
+            existingChip.remove();
+            elem.classList.remove('signup__chip_active');
+            return;
+        }
+        if (addTagChip(rowId, text, maxCount)) {
+            elem.classList.add('signup__chip_active');
+        }
+    }
+
+    function getTagValues(rowId) {
+        return Array.prototype.map.call(document.getElementById(rowId).querySelectorAll('.signup__tag_chip'), function (c) {
+            return c.getAttribute('data-value');
+        });
     }
 
     // 생년월일 — 네이티브 date picker 결과를 라벨에 반영
@@ -278,6 +431,9 @@
     var PASSWORD_MIN_LENGTH = 8;
     var PASSWORD_PATTERN = /^(?=.*[A-Za-z])(?=.*\d).+$/;
 
+    // ▣ (v1.1 반영) 가입 완료 조건은 로그인 수단(이메일/비밀번호)과 필수 약관동의로 한정.
+    //   생년월일·성별·Q1~Q4 온보딩 질문은 모두 선택 권장이며, 미입력은 오류가 아니라
+    //   정상적인 정보 미확보 상태로 처리한다. 미입력값은 이후 마이스위트·리나 강 대화에서 보완 가능.
     function handleSignupSubmit() {
         var firstName = document.getElementById('signupFirstName').value.trim();
         var lastName = document.getElementById('signupLastName').value.trim();
@@ -285,11 +441,14 @@
         var password = document.getElementById('signupPassword').value;
         var passwordConfirm = document.getElementById('signupPasswordConfirm').value;
         var msg = document.getElementById('signupPasswordMsg');
-        var interestMsg = document.getElementById('signupInterestMsg');
-        var selectedInterests = document.querySelectorAll('#signupInterestRow .signup__chip_active');
+        var birthdate = document.getElementById('signupBirthdateInput').value;
+        var agreeTerms = document.getElementById('agreeTermsCheckbox').checked;
+        var agreePrivacy = document.getElementById('agreePrivacyCheckbox').checked;
+        var agreeMsg = document.getElementById('signupAgreeMsg');
+        var genderElem = document.querySelector('#signupGenderRow .signup__pill_btn_active');
 
-        interestMsg.style.display = 'none';
         msg.style.display = 'none';
+        agreeMsg.style.display = 'none';
 
         if (!firstName || !lastName) {
             alert('이름과 성을 입력해주세요.');
@@ -297,6 +456,11 @@
         }
         if (!email) {
             alert('보조 이메일을 입력해주세요.');
+            return;
+        }
+        if (!agreeTerms || !agreePrivacy) {
+            agreeMsg.style.display = 'block';
+            agreeMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
 
@@ -315,11 +479,26 @@
             return;
         }
 
-        if (selectedInterests.length === 0) {
-            interestMsg.style.display = 'block';
-            interestMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return;
+        // 생년월일: 입력한 경우에만 만 14세 미만 가입 차단 검증 (건너뛰었다면 통과)
+        if (birthdate) {
+            var birth = new Date(birthdate);
+            var minAgeDate = new Date();
+            minAgeDate.setFullYear(minAgeDate.getFullYear() - 14);
+            if (birth > minAgeDate) {
+                alert('만 14세 미만은 가입할 수 없어요.');
+                return;
+            }
         }
+
+        var signupPayload = {
+            birthdate: birthdate || null,
+            gender: genderElem ? genderElem.textContent.trim() : null,
+            q1_interests: getTagValues('signupQ1Row'),
+            q2_help_offered: getTagValues('signupQ2Row'),
+            q3_help_needed: getTagValues('signupQ3Row'),
+            q4_purpose: getTagValues('signupQ4Row')
+        };
+        console.log('signup payload (온보딩 4문항 포함, 전부 선택):', signupPayload);
 
         location.href = './home.html';
     }
