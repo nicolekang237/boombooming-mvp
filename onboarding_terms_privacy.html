@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoomBooming - 개인정보 수집·이용 동의</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 온보딩 — 개인정보 수집·이용 동의 상세 (Figma node 859:9 반영)
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        body { margin: 0; background-color: #000000; }
+
+        .tdoc__wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: 18px 24px 28px;
+        }
+
+        .tdoc__back { background: transparent; border: none; padding: 6px; cursor: pointer; align-self: flex-start; }
+
+        .tdoc__dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+        .tdoc__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+        .tdoc__dot.is_active { background: var(--color-primary-pink-active); }
+
+        .tdoc__head_row { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
+        .tdoc__required_badge {
+            font-size: 11px; font-weight: 800; color: var(--color-primary-pink-active);
+            background: rgba(255,83,121,0.14); padding: 3px 8px; border-radius: 5px; flex-shrink: 0;
+        }
+        .tdoc__title { font-size: 20px; font-weight: 800; color: #ffffff; }
+        .tdoc__subtitle { font-size: 12.5px; color: rgba(255,255,255,0.45); margin-top: 8px; }
+
+        .tdoc__body {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.03);
+            max-height: 55vh;
+            overflow-y: auto;
+        }
+
+        .tdoc__article { margin-bottom: 16px; }
+        .tdoc__article:last-child { margin-bottom: 0; }
+        .tdoc__article_title { font-size: 13.5px; font-weight: 800; color: #ffffff; margin-bottom: 5px; }
+        .tdoc__article_body { font-size: 12.5px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+        .tdoc__spacer { flex: 1; }
+
+        .tdoc__btn {
+            width: 100%;
+            padding: 17px;
+            border-radius: 100px;
+            border: none;
+            background-color: var(--color-primary-pink-active);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 온보딩 — 개인정보 수집·이용 동의 상세
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="tdoc__wrapper">
+    <button class="tdoc__back" onclick="history.back();">
+        <img src="./assets/images/icon_arrow_back_32dp.svg" width="24" height="24">
+    </button>
+
+    <div class="tdoc__dots">
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot is_active"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+    </div>
+
+    <div class="tdoc__head_row">
+        <span class="tdoc__required_badge">필수</span>
+        <span class="tdoc__title">개인정보 수집·이용 동의</span>
+    </div>
+    <div class="tdoc__subtitle">회원가입과 서비스 제공을 위한 개인정보 처리 안내입니다.</div>
+
+    <div class="tdoc__body">
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제1조 수집 목적</div>
+            <div class="tdoc__article_body">회원가입, 서비스 운영, 맞춤 추천, 고객지원 등을 위해 개인정보를 수집합니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제2조 수집 항목</div>
+            <div class="tdoc__article_body">이름 또는 닉네임, 생년월일, 연락처, 이메일, 프로필 사진 등 서비스 이용에 필요한 정보를 수집할 수 있습니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제3조 이용 목적</div>
+            <div class="tdoc__article_body">회원 식별, 서비스 제공, 맞춤형 콘텐츠 추천, 안전한 운영, 문의 응대 등에 이용됩니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제4조 보관 기간</div>
+            <div class="tdoc__article_body">관련 법령에 따라 보관 기간이 정해지며, 회원 탈퇴 시 목적 달성 후 지체 없이 파기됩니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제5조 제3자 제공</div>
+            <div class="tdoc__article_body">회원 동의 또는 법령에 따른 경우를 제외하고 개인정보를 외부에 제공하지 않습니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제6조 처리 위탁</div>
+            <div class="tdoc__article_body">서비스 운영을 위해 일부 업무를 외부 업체에 위탁할 수 있으며, 필요한 경우 관련 사항을 안내합니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제7조 기타</div>
+            <div class="tdoc__article_body">자세한 사항은 별도의 개인정보 처리방침에서 확인할 수 있습니다.</div>
+        </div>
+    </div>
+
+    <div class="tdoc__spacer"></div>
+
+    <button class="tdoc__btn" onclick="location.href='./onboarding_terms.html';">동의하고 돌아가기</button>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoomBooming - AI 대화 처리 안내</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 온보딩 — AI 대화 처리 안내 상세 (Figma node 859:10 반영)
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        body { margin: 0; background-color: #000000; }
+
+        .tdoc__wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: 18px 24px 28px;
+        }
+
+        .tdoc__back { background: transparent; border: none; padding: 6px; cursor: pointer; align-self: flex-start; }
+
+        .tdoc__dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+        .tdoc__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+        .tdoc__dot.is_active { background: var(--color-primary-pink-active); }
+
+        .tdoc__head_row { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
+        .tdoc__required_badge {
+            font-size: 11px; font-weight: 800; color: var(--color-primary-pink-active);
+            background: rgba(255,83,121,0.14); padding: 3px 8px; border-radius: 5px; flex-shrink: 0;
+        }
+        .tdoc__title { font-size: 20px; font-weight: 800; color: #ffffff; }
+        .tdoc__subtitle { font-size: 12.5px; color: rgba(255,255,255,0.45); margin-top: 8px; }
+
+        .tdoc__body {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.03);
+            max-height: 55vh;
+            overflow-y: auto;
+        }
+
+        .tdoc__article { margin-bottom: 16px; }
+        .tdoc__article:last-child { margin-bottom: 0; }
+        .tdoc__article_title { font-size: 13.5px; font-weight: 800; color: #ffffff; margin-bottom: 5px; }
+        .tdoc__article_body { font-size: 12.5px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+        .tdoc__spacer { flex: 1; }
+
+        .tdoc__btn {
+            width: 100%;
+            padding: 17px;
+            border-radius: 100px;
+            border: none;
+            background-color: var(--color-primary-pink-active);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 온보딩 — AI 대화 처리 안내 상세
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="tdoc__wrapper">
+    <button class="tdoc__back" onclick="history.back();">
+        <img src="./assets/images/icon_arrow_back_32dp.svg" width="24" height="24">
+    </button>
+
+    <div class="tdoc__dots">
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot is_active"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+    </div>
+
+    <div class="tdoc__head_row">
+        <span class="tdoc__required_badge">필수</span>
+        <span class="tdoc__title">AI 대화 처리 안내</span>
+    </div>
+    <div class="tdoc__subtitle">AI 대화 기능 이용을 위한 처리 안내입니다.</div>
+
+    <div class="tdoc__body">
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제1조 안내 목적</div>
+            <div class="tdoc__article_body">이 안내는 리나 강과의 AI 대화 기능 이용 시 대화 내용이 어떻게 처리되는지 설명하기 위한 것입니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제2조 수집 내용</div>
+            <div class="tdoc__article_body">회원이 AI와 주고받은 대화 내용, 질문, 응답 등 서비스 제공에 필요한 정보가 처리될 수 있습니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제3조 이용 목적</div>
+            <div class="tdoc__article_body">AI 응답 생성, 대화 품질 개선, 서비스 연동, 오류 대응, 맞춤형 응대 등에 이용됩니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제4조 추천 및 반영</div>
+            <div class="tdoc__article_body">대화 내용 일부는 회원에게 더 적합한 콘텐츠, 인맥, 기능을 추천하기 위한 참고 정보로 활용될 수 있습니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제5조 보관 및 보호</div>
+            <div class="tdoc__article_body">대화 정보는 관련 법령과 내부 정책에 따라 안전하게 보관하며, 정해진 기간 동안만 보관됩니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제6조 제한 사항</div>
+            <div class="tdoc__article_body">민감한 개인정보나 타인 비방 정보 입력은 유의해 주시며, 서비스 정책에 따라 일부 대화 기능 이용이 제한될 수 있습니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제7조 기타</div>
+            <div class="tdoc__article_body">자세한 사항은 별도의 개인정보 처리방침에서 확인할 수 있습니다.</div>
+        </div>
+    </div>
+
+    <div class="tdoc__spacer"></div>
+
+    <button class="tdoc__btn" onclick="location.href='./onboarding_terms.html';">동의하고 돌아가기</button>
+</div>
+
+</body>
+</html>

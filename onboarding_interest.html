@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoomBooming - 관심 있는 분야</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 온보딩 — 관심 있는 분야를 알려주세요 (Figma node 835:2 반영)
+          기존 interest_field.html(마이스위트 > 추천 맞춤 설정용, 다크 핑크 테마)과는 별개.
+          회원가입 온보딩 플로우 전용 그린 테마 버전.
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        body { margin: 0; background-color: #000000; }
+
+        .oint__wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: radial-gradient(120% 60% at 50% 20%, #002420 0%, #00110f 55%, #000000 100%);
+            box-sizing: border-box;
+            padding: 30px 22px 26px;
+        }
+
+        .oint__hero {
+            display: block;
+            width: calc(100% + 44px);
+            height: auto;
+            margin: -30px -22px 0;
+        }
+
+        .oint__counter_row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 22px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .oint__counter_num {
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .oint__selected_row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .oint__tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .oint__divider {
+            margin: 16px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        .oint__chip_grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .oint__chip {
+            padding: 9px 14px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .oint__chip.active {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: #ffffff;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .oint__add_btn {
+            display: block;
+            width: 100%;
+            margin-top: 16px;
+            padding: 12px;
+            text-align: center;
+            border-radius: 100px;
+            border: 1px dashed rgba(255, 255, 255, 0.4);
+            background: transparent;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .oint__info_note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 18px;
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.45);
+            text-align: center;
+        }
+
+        .oint__dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 20px;
+        }
+
+        .oint__dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .oint__dot.is_active {
+            background: #ffffff;
+            width: 16px;
+            border-radius: 3px;
+        }
+
+        .oint__btn {
+            width: 100%;
+            padding: 17px;
+            border-radius: 100px;
+            border: none;
+            background-color: #ffffff;
+            color: #0f6b63;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 온보딩 — 관심 있는 분야를 알려주세요
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="oint__wrapper">
+    <div>
+        <img class="oint__hero" src="./assets/images/onboarding_interest_hero.png" alt="관심 있는 분야를 알려주세요 · 관련 사람과 영상을 더 잘 추천해드려요">
+
+        <div class="oint__counter_row">
+            <span>최대 3개 선택</span>
+            <span><span class="oint__counter_num" id="ointCounterNum">3</span>/3</span>
+        </div>
+
+        <div class="oint__selected_row" id="ointSelectedRow"></div>
+
+        <div class="oint__divider"></div>
+
+        <div class="oint__chip_grid" id="ointChipGrid"></div>
+
+        <button class="oint__add_btn" id="ointAddBtn" onclick="addFreeInterest();">+ 직접입력</button>
+
+        <div class="oint__info_note">ⓘ 관심사는 마이스위트에서 언제든 수정할 수 있어요</div>
+
+        <div class="oint__dots">
+            <div class="oint__dot"></div>
+            <div class="oint__dot"></div>
+            <div class="oint__dot is_active"></div>
+            <div class="oint__dot"></div>
+        </div>
+    </div>
+
+    <button class="oint__btn" onclick="goToNext();">다음</button>
+</div>
+
+<script>
+    var MAX_INTEREST = 3;
+    var EXAMPLES = ['미술', '창업', '영어', '사진', '여행', '마케팅', '운동', '요리', '음악', '패션', '영화', '독서', 'IT', 'AI', '디자인', '개발', '뷰티', '명상', '심리', '글쓰기', '브랜딩', '투자', '비즈니스', '육아', '반려동물', '봉사활동', '요가', '댄스', '와인', '커피'];
+
+    var selected = ['미술', '창업', '영어'];
+
+    function renderSelected() {
+        var row = document.getElementById('ointSelectedRow');
+        row.innerHTML = '';
+        selected.forEach(function (item) {
+            var tag = document.createElement('span');
+            tag.className = 'oint__tag';
+            tag.innerHTML = item + ' ✓';
+            row.appendChild(tag);
+        });
+        document.getElementById('ointCounterNum').textContent = selected.length;
+    }
+
+    function renderChipGrid() {
+        var grid = document.getElementById('ointChipGrid');
+        grid.innerHTML = '';
+        EXAMPLES.forEach(function (item) {
+            var chip = document.createElement('div');
+            chip.className = 'oint__chip' + (selected.indexOf(item) > -1 ? ' active' : '');
+            chip.textContent = item;
+            chip.onclick = function () { toggleInterest(item); };
+            grid.appendChild(chip);
+        });
+    }
+
+    function toggleInterest(item) {
+        var idx = selected.indexOf(item);
+        if (idx > -1) {
+            selected.splice(idx, 1);
+        } else {
+            if (selected.length >= MAX_INTEREST) return;
+            selected.push(item);
+        }
+        renderAll();
+    }
+
+    function addFreeInterest() {
+        if (selected.length >= MAX_INTEREST) return;
+        var val = prompt('관심 있는 분야를 입력해 주세요');
+        if (!val) return;
+        val = val.trim();
+        if (!val || selected.indexOf(val) > -1) return;
+        selected.push(val);
+        renderAll();
+    }
+
+    function renderAll() {
+        renderSelected();
+        renderChipGrid();
+    }
+
+    function goToNext() {
+        location.href = './signup.html';
+    }
+
+    renderAll();
+</script>
+
+</body>
+</html>

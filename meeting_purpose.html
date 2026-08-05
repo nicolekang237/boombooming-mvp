@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>붐부밍에서 사람을 만나려는 주된 목적 - BoomBooming</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 붐부밍에서 사람을 만나려는 주된 목적 — 추천 맞춤 설정 하위 (마이스위트 폴더 이미지 반영)
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        .btn__save_pref {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--color-primary-pink);
+            background: transparent;
+            padding: 0 4px;
+            line-height: 1;
+        }
+
+        .purpose__intro {
+            padding: 20px 20px 4px;
+        }
+
+        .purpose__intro_title {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.4;
+            color: #ffffff;
+        }
+
+        .purpose__intro_sub {
+            margin-top: 8px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .purpose__grid {
+            padding: 18px 20px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .purpose__card {
+            position: relative;
+            padding: 18px 14px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+        }
+
+        .purpose__card.active {
+            border-color: var(--color-primary-pink);
+            background: rgba(255, 140, 157, 0.1);
+        }
+
+        .purpose__radio {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .purpose__card.active .purpose__radio {
+            background: var(--color-primary-pink);
+            border-color: var(--color-primary-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #1a1a1a;
+        }
+
+        .purpose__icon {
+            font-size: 24px;
+            margin-bottom: 14px;
+        }
+
+        .purpose__title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .purpose__desc {
+            font-size: 11.5px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.45);
+        }
+
+        .purpose__footer_note {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin: 24px 20px 30px;
+            padding: 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            font-size: 12px;
+            line-height: 1.55;
+            color: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 붐부밍에서 사람을 만나려는 주된 목적
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="app__container app__bg_dark app__container_type_basic">
+    <header class="header header__bg_red header__type_basic">
+        <div class="topbar">
+            <button class="btn btn__size_medium" onclick="location.href='./recommend_settings.html';">
+                <img src="./assets/images/icon_arrow_back_32dp.svg" width="32" height="32">
+            </button>
+
+            <div class="title__main" style="font-size:13.5px;">붐부밍에서 사람을 만나려는 주된 목적</div>
+
+            <div class="iconbox__topbar">
+                <button class="btn__save_pref" onclick="savePurpose();">완료</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main__container main__container_type_basic">
+        <div class="main__content_wrapper">
+
+            <div class="purpose__intro">
+                <div class="purpose__intro_title">붐부밍에서 사람을 만나려는<br>당신의 주된 목적을 선택해 주세요.</div>
+                <div class="purpose__intro_sub">최대 1개 선택할 수 있습니다.</div>
+            </div>
+
+            <div class="purpose__grid" id="purposeGrid"></div>
+
+            <div class="purpose__footer_note">
+                🔒 선택한 목적은 다른 사용자에게 공개되지 않으며, 더 잘 맞는 사람과 추천 콘텐츠를 찾는 데만 사용됩니다.
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script>
+    var PURPOSES = [
+        { key: 'friend', icon: '🤝', title: '새로운 친구 만들기', desc: '공통 관심사로 편하게 친구를 만들고 싶어요.' },
+        { key: 'project', icon: '💼', title: '함께 프로젝트/협업', desc: '함께 일하거나 프로젝트를 협업할 파트너를 찾고 있어요.' },
+        { key: 'idea', icon: '💡', title: '아이디어 교류', desc: '다양한 사람들과 아이디어를 나누고 영감을 얻고 싶어요.' },
+        { key: 'startup', icon: '🚀', title: '창업/비즈니스 기회', desc: '창업 멤버, 투자, 비즈니스 기회를 찾고 있어요.' },
+        { key: 'growth', icon: '🎓', title: '배우고 성장하기', desc: '새로운 지식, 기술, 경험을 배우고 성장하고 싶어요.' },
+        { key: 'hobby', icon: '☕', title: '취미/여가 공유', desc: '취미를 함께 즐기고 여가를 공유할 사람을 찾아요.' },
+        { key: 'expert', icon: '🙋', title: '전문가 상담', desc: '특정 분야의 전문가에게 조언이나 상담을 받고 싶어요.' },
+        { key: 'custom', icon: '✏️', title: '직접 입력', desc: '위에 없는 목적을 직접 입력하고 싶어요.' }
+    ];
+
+    var stored = JSON.parse(localStorage.getItem('pref_purpose') || '["friend"]');
+    var selectedKey = stored.length ? stored[0] : null;
+
+    function renderGrid() {
+        var grid = document.getElementById('purposeGrid');
+        grid.innerHTML = '';
+        PURPOSES.forEach(function (p) {
+            var card = document.createElement('div');
+            card.className = 'purpose__card' + (selectedKey === p.key ? ' active' : '');
+            card.innerHTML =
+                '<div class="purpose__radio">' + (selectedKey === p.key ? '✓' : '') + '</div>' +
+                '<div class="purpose__icon">' + p.icon + '</div>' +
+                '<div class="purpose__title">' + p.title + '</div>' +
+                '<div class="purpose__desc">' + p.desc + '</div>';
+            card.onclick = function () {
+                selectedKey = p.key;
+                renderGrid();
+            };
+            grid.appendChild(card);
+        });
+    }
+
+    function savePurpose() {
+        var purposeTitle = PURPOSES.find(function (p) { return p.key === selectedKey; });
+        localStorage.setItem('pref_purpose', JSON.stringify(selectedKey ? [purposeTitle.title] : []));
+        location.href = './recommend_settings.html';
+    }
+
+    renderGrid();
+</script>
+
+</body>
+</html>

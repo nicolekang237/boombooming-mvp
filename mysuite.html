@@ -260,6 +260,58 @@
             color: rgba(255, 255, 255, 0.4);
             margin-top: 1px;
         }
+
+        /* ■ 내 추천 기준 진입 카드 (마이스위트 폴더 이미지 반영) */
+        .recommend__card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 4px 20px 22px;
+            padding: 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+        }
+
+        .recommend__card_icon {
+            flex-shrink: 0;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 140, 157, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .recommend__card_body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .recommend__card_title {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--color-primary-pink);
+        }
+
+        .recommend__card_sub {
+            margin-top: 4px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .recommend__card_progress {
+            margin-top: 8px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--color-primary-pink);
+        }
     </style>
 </head>
 <body>
@@ -342,6 +394,19 @@
             <button class="btn__inline_edit" onclick="location.href='./edit_profile.html';">
                 <img src="./assets/images/icon_edit_32dp.svg">
             </button>
+        </div>
+
+        <!-- ▣ 내 추천 기준 진입 카드 (추천 맞춤 설정으로 이동) -->
+        <div class="recommend__card" onclick="location.href='./recommend_settings.html';">
+            <div class="recommend__card_icon">
+                <img src="./assets/images/icon_lock_32dp.svg" width="18" height="18">
+            </div>
+            <div class="recommend__card_body">
+                <div class="recommend__card_title">내 추천 기준</div>
+                <div class="recommend__card_sub">나에게만 보이는 정보 · 더 잘 맞는 사람과 영상을 추천받기 위해 사용돼요</div>
+                <div class="recommend__card_progress" id="mysuitePrefProgress">1/4 설정됨 · 질문 3개 더 남았어요</div>
+            </div>
+            <img src="./assets/images/icon_arrow_forward_32dp.svg" width="18" height="18" style="opacity:0.3; flex-shrink:0;">
         </div>
 
         <!-- ▣ 내가 올린 영상 — 릴스처럼 바둑판(그리드) 배열 (2026-07-16 사장님 수정지시 5-6, 5-4/5-5/5-7/5-8/5-9 삭제 반영) -->
@@ -448,6 +513,23 @@
         </div>
     </footer>
 </div>
+
+<script>
+    // ▣ 추천 맞춤 설정 진행률 요약 (interest는 기본 예시값으로 이미 1건 설정된 상태)
+    (function () {
+        var keys = ['pref_talent', 'pref_help', 'pref_purpose'];
+        var filled = 1;
+        keys.forEach(function (key) {
+            var stored = localStorage.getItem(key);
+            if (stored && JSON.parse(stored).length > 0) filled++;
+        });
+        var remain = 4 - filled;
+        var el = document.getElementById('mysuitePrefProgress');
+        if (el) {
+            el.textContent = filled + '/4 설정됨' + (remain > 0 ? ' · 질문 ' + remain + '개 더 남았어요' : '');
+        }
+    })();
+</script>
 
 </body>
 </html>

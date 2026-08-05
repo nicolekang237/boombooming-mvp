@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoomBooming - 생년월일 입력</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 온보딩 — 생년월일을 입력해 주세요 (Figma node 859:4 / 859:5 반영)
+          두 화면(휠 선택 중 / 확정됨)을 하나의 인터랙티브 페이지로 구현.
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        body { margin: 0; background-color: #000000; }
+
+        .bday__wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: 18px 24px 28px;
+        }
+
+        .bday__back { background: transparent; border: none; padding: 6px; cursor: pointer; align-self: flex-start; }
+
+        .bday__dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+        .bday__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+        .bday__dot.is_active { background: var(--color-primary-pink-active); }
+
+        .bday__title { text-align: center; font-size: 22px; font-weight: 800; color: #ffffff; margin-top: 34px; line-height: 1.4; }
+        .bday__subtitle { text-align: center; font-size: 13px; color: rgba(255,255,255,0.6); margin-top: 14px; line-height: 1.6; }
+        .bday__note { text-align: center; font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 14px; line-height: 1.6; }
+
+        .bday__cake { text-align: center; font-size: 40px; margin-top: 26px; }
+
+        .bday__display {
+            display: none;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 22px;
+            cursor: pointer;
+        }
+        .bday__display.show { display: block; }
+
+        .bday__spacer { flex: 1; }
+
+        /* 휠 피커 카드 */
+        .bday__picker_overlay {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+            z-index: 500;
+        }
+        .bday__picker_overlay.hidden { display: none; }
+
+        .bday__picker_card {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            border-radius: 20px 20px 0 0;
+            padding: 20px 16px 24px;
+        }
+
+        .bday__wheel_row {
+            display: flex;
+            position: relative;
+            height: 180px;
+        }
+
+        .bday__wheel_col {
+            flex: 1;
+            overflow-y: auto;
+            scroll-snap-type: y mandatory;
+            text-align: center;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .bday__wheel_col::-webkit-scrollbar { display: none; }
+
+        .bday__wheel_pad { height: 72px; scroll-snap-align: start; }
+
+        .bday__wheel_item {
+            height: 36px;
+            line-height: 36px;
+            font-size: 17px;
+            color: #c7c7c7;
+            scroll-snap-align: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        .bday__wheel_item.is_selected { color: #111111; font-weight: 800; font-size: 19px; }
+
+        .bday__wheel_highlight {
+            position: absolute;
+            top: 72px;
+            left: 0;
+            right: 0;
+            height: 36px;
+            border-top: 1px solid #f0356a;
+            border-bottom: 1px solid #f0356a;
+            pointer-events: none;
+        }
+
+        .bday__picker_actions {
+            display: flex;
+            margin-top: 16px;
+            border-top: 1px solid #eeeeee;
+            padding-top: 14px;
+        }
+        .bday__picker_btn {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+        .bday__picker_btn.cancel { color: #888888; }
+        .bday__picker_btn.confirm { color: var(--color-primary-pink-active); }
+
+        .bday__btn {
+            width: 100%;
+            padding: 17px;
+            border-radius: 100px;
+            border: none;
+            background-color: var(--color-primary-pink-dark);
+            color: rgba(255,255,255,0.5);
+            font-size: 16px;
+            font-weight: 800;
+            cursor: not-allowed;
+            margin-top: 22px;
+        }
+        .bday__btn.is_ready {
+            background-color: var(--color-primary-pink-active);
+            color: #ffffff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 온보딩 — 생년월일을 입력해 주세요
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="bday__wrapper">
+    <button class="bday__back" onclick="history.back();">
+        <img src="./assets/images/icon_arrow_back_32dp.svg" width="24" height="24">
+    </button>
+
+    <div class="bday__dots">
+        <div class="bday__dot"></div>
+        <div class="bday__dot"></div>
+        <div class="bday__dot"></div>
+        <div class="bday__dot is_active"></div>
+        <div class="bday__dot"></div>
+        <div class="bday__dot"></div>
+        <div class="bday__dot"></div>
+    </div>
+
+    <div class="bday__title" id="bdayTitle">안녕하세요, 니콜님!<br>생년월일을 입력해 주세요.</div>
+    <div class="bday__subtitle">회원님께 더 잘 맞는 콘텐츠와 인맥을 추천해 드리기 위해 필요합니다.</div>
+    <div class="bday__note">생년월일은 회원님의 허락 없이 다른 사람에게<br>공유되지 않으며, 프로필에도 표시되지 않습니다.</div>
+
+    <div class="bday__cake">🎂</div>
+
+    <div class="bday__display" id="bdayDisplay" onclick="openPicker();"></div>
+
+    <div class="bday__spacer"></div>
+
+    <button class="bday__btn" id="bdayNextBtn" onclick="goToNext();">다음</button>
+</div>
+
+<div class="bday__picker_overlay" id="bdayPickerOverlay">
+    <div class="bday__picker_card">
+        <div class="bday__wheel_row">
+            <div class="bday__wheel_highlight"></div>
+            <div class="bday__wheel_col" id="wheelYear"></div>
+            <div class="bday__wheel_col" id="wheelMonth"></div>
+            <div class="bday__wheel_col" id="wheelDay"></div>
+        </div>
+        <div class="bday__picker_actions">
+            <button class="bday__picker_btn cancel" onclick="cancelPicker();">취소</button>
+            <button class="bday__picker_btn confirm" onclick="confirmPicker();">확인</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    var state = { year: 1999, month: 12, day: 1, confirmed: false };
+
+    function buildWheel(id, values, selected, key) {
+        var col = document.getElementById(id);
+        col.innerHTML = '<div class="bday__wheel_pad"></div>';
+        values.forEach(function (v) {
+            var item = document.createElement('div');
+            item.className = 'bday__wheel_item' + (v === selected ? ' is_selected' : '');
+            item.textContent = v;
+            item.onclick = function () {
+                state[key] = v;
+                buildWheel(id, values, v, key);
+                var idx = values.indexOf(v);
+                col.scrollTo({ top: idx * 36, behavior: 'smooth' });
+            };
+            col.appendChild(item);
+        });
+        col.innerHTML += '<div class="bday__wheel_pad"></div>';
+        var idx = values.indexOf(selected);
+        col.scrollTop = idx * 36;
+    }
+
+    function renderWheels() {
+        var years = []; for (var y = 1970; y <= 2012; y++) years.push(y);
+        var months = []; for (var m = 1; m <= 12; m++) months.push(m);
+        var days = []; for (var d = 1; d <= 31; d++) days.push(d);
+        buildWheel('wheelYear', years, state.year, 'year');
+        buildWheel('wheelMonth', months, state.month, 'month');
+        buildWheel('wheelDay', days, state.day, 'day');
+    }
+
+    function openPicker() {
+        renderWheels();
+        document.getElementById('bdayPickerOverlay').classList.remove('hidden');
+    }
+    function cancelPicker() {
+        document.getElementById('bdayPickerOverlay').classList.add('hidden');
+    }
+    function confirmPicker() {
+        state.confirmed = true;
+        document.getElementById('bdayPickerOverlay').classList.add('hidden');
+        var display = document.getElementById('bdayDisplay');
+        display.textContent = state.year + '. ' + state.month + '. ' + state.day + '.';
+        display.classList.add('show');
+        document.getElementById('bdayNextBtn').classList.add('is_ready');
+    }
+
+    function goToNext() {
+        if (!state.confirmed) return;
+        location.href = './onboarding_terms.html';
+    }
+
+    openPicker();
+</script>
+
+</body>
+</html>

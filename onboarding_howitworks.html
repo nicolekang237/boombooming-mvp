@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoomBooming - 온보딩 소개</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 온보딩 소개 — "붐부밍에서는 이렇게 인맥이 시작돼요" (Figma node 851:2 반영)
+          기존 onboarding.html(웰컴 불릿 화면)과 별개의 신규 카드형 설명 화면.
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        body { margin: 0; background-color: #0f6b63; }
+
+        .howit__wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: radial-gradient(120% 60% at 50% 0%, #14867c 0%, #0f6b63 55%, #0a4d47 100%);
+            box-sizing: border-box;
+            padding: 40px 22px 28px;
+        }
+
+        .howit__logo {
+            display: block;
+            width: 200px;
+            max-width: 60%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .howit__title {
+            text-align: center;
+            font-size: 15.5px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 20px;
+            line-height: 1.35;
+            white-space: nowrap;
+        }
+
+        .howit__subtitle {
+            text-align: center;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.75);
+            margin-top: 6px;
+        }
+
+        .howit__grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .howit__card {
+            display: block;
+        }
+
+        .howit__card img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+
+        .howit__dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 24px;
+        }
+
+        .howit__dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .howit__dot.is_active {
+            background: #ffffff;
+            width: 16px;
+            border-radius: 3px;
+        }
+
+        .howit__btn {
+            width: 100%;
+            padding: 17px;
+            border-radius: 100px;
+            border: none;
+            background-color: #ffffff;
+            color: #0f6b63;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 온보딩 소개 — 붐부밍에서는 이렇게 인맥이 시작돼요
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="howit__wrapper">
+    <div>
+        <img class="howit__logo" src="./assets/images/logo_type_kr_white.png" alt="BoomBooming 붐부밍">
+
+        <div class="howit__title">붐부밍에서는 이렇게<br>인맥이 시작돼요</div>
+        <div class="howit__subtitle">영상으로 연결되고, 인맥으로 성장합니다.</div>
+
+        <div class="howit__grid">
+            <div class="howit__card"><img src="./assets/images/onboarding_card1_record.png" alt="1. 영상으로 나를 보여주고"></div>
+            <div class="howit__card"><img src="./assets/images/onboarding_card2_tip.png" alt="2. 도움 되는 정보를 얻고"></div>
+            <div class="howit__card"><img src="./assets/images/onboarding_card3_match.png" alt="3. 잘 맞는 인맥을 만나고"></div>
+            <div class="howit__card"><img src="./assets/images/onboarding_card4_videos.png" alt="4. 흥미로운 영상도 함께"></div>
+        </div>
+
+        <div class="howit__dots">
+            <div class="howit__dot is_active"></div>
+            <div class="howit__dot"></div>
+            <div class="howit__dot"></div>
+        </div>
+    </div>
+
+    <button class="howit__btn" onclick="goToNext();">다음</button>
+</div>
+
+<script>
+    function goToNext() {
+        location.href = './onboarding_gender.html';
+    }
+</script>
+
+</body>
+</html>

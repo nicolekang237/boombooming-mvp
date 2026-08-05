@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>추천 맞춤 설정 - BoomBooming</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 추천 맞춤 설정 — My Suite 하위 (마이스위트 폴더 이미지 반영)
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        .pref__intro {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 28px 30px 24px;
+        }
+
+        .pref__lock_circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: rgba(255, 140, 157, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .pref__intro_text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .pref__progress_wrap {
+            padding: 4px 20px 22px;
+        }
+
+        .pref__progress_label {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--color-primary-pink);
+            margin-bottom: 10px;
+        }
+
+        .pref__progress_track {
+            width: 100%;
+            height: 5px;
+            border-radius: 100px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+        }
+
+        .pref__progress_fill {
+            height: 100%;
+            width: 25%;
+            border-radius: 100px;
+            background: var(--color-primary-pink);
+        }
+
+        .pref__list {
+            padding: 4px 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pref__item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 16px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+        }
+
+        .pref__item_icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .pref__item_body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .pref__item_title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .pref__item_sub {
+            margin-top: 3px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.4);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .pref__item_sub.filled {
+            color: var(--color-primary-pink);
+        }
+
+        .pref__footer_note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 26px;
+            padding: 0 30px 30px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.4);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 추천 맞춤 설정 (진입 페이지)
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="app__container app__bg_dark app__container_type_basic">
+    <header class="header header__bg_red header__type_basic">
+        <div class="topbar">
+            <button class="btn btn__size_medium" onclick="location.href='./mysuite.html';">
+                <img src="./assets/images/icon_arrow_back_32dp.svg" width="32" height="32">
+            </button>
+
+            <div class="title__main">추천 맞춤 설정</div>
+
+            <div class="iconbox__topbar"></div>
+        </div>
+    </header>
+
+    <main class="main__container main__container_type_basic">
+        <div class="main__content_wrapper">
+
+            <!-- ▣ 안내 -->
+            <div class="pref__intro">
+                <div class="pref__lock_circle">
+                    <img src="./assets/images/icon_lock_32dp.svg" width="24" height="24">
+                </div>
+                <div class="pref__intro_text">
+                    다른 사용자에게 보이지 않으며,<br>더 잘 맞는 사람과 영상을 추천하는 데 사용돼요
+                </div>
+            </div>
+
+            <!-- ▣ 진행 상태 -->
+            <div class="pref__progress_wrap">
+                <div class="pref__progress_label"><span id="prefProgressText">1/4 설정됨</span></div>
+                <div class="pref__progress_track">
+                    <div class="pref__progress_fill" id="prefProgressFill"></div>
+                </div>
+            </div>
+
+            <!-- ▣ 질문 리스트 -->
+            <div class="pref__list">
+                <div class="pref__item" onclick="location.href='./interest_field.html';">
+                    <div class="pref__item_icon">❤️</div>
+                    <div class="pref__item_body">
+                        <div class="pref__item_title">관심 있는 분야</div>
+                        <div class="pref__item_sub filled" id="prefSummaryInterest">미술, 창업, 영어</div>
+                    </div>
+                    <img src="./assets/images/icon_arrow_forward_32dp.svg" width="18" height="18" style="opacity:0.3;">
+                </div>
+
+                <div class="pref__item" onclick="location.href='./talent_field.html';">
+                    <div class="pref__item_icon">⭐</div>
+                    <div class="pref__item_body">
+                        <div class="pref__item_title">내가 나눌 수 있는 경험이나 재능</div>
+                        <div class="pref__item_sub" id="prefSummaryTalent">선택해주세요</div>
+                    </div>
+                    <img src="./assets/images/icon_arrow_forward_32dp.svg" width="18" height="18" style="opacity:0.3;">
+                </div>
+
+                <div class="pref__item" onclick="location.href='./help_field.html';">
+                    <div class="pref__item_icon">❓</div>
+                    <div class="pref__item_body">
+                        <div class="pref__item_title">지금 도움받고 싶은 분야</div>
+                        <div class="pref__item_sub" id="prefSummaryHelp">선택해주세요</div>
+                    </div>
+                    <img src="./assets/images/icon_arrow_forward_32dp.svg" width="18" height="18" style="opacity:0.3;">
+                </div>
+
+                <div class="pref__item" onclick="location.href='./meeting_purpose.html';">
+                    <div class="pref__item_icon">🎯</div>
+                    <div class="pref__item_body">
+                        <div class="pref__item_title">붐부밍에서 사람을 만나려는 주된 목적</div>
+                        <div class="pref__item_sub" id="prefSummaryPurpose">선택해주세요</div>
+                    </div>
+                    <img src="./assets/images/icon_arrow_forward_32dp.svg" width="18" height="18" style="opacity:0.3;">
+                </div>
+            </div>
+
+            <div class="pref__footer_note">
+                🛡️ 수정할수록 더 잘 맞는 추천을 받을 수 있어요
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script>
+    // ▣ 각 질문 페이지에서 localStorage에 저장한 값을 읽어 진행률/요약 표시
+    (function () {
+        var fields = [
+            { key: 'pref_interest', summaryId: 'prefSummaryInterest', fallback: '미술, 창업, 영어' },
+            { key: 'pref_talent', summaryId: 'prefSummaryTalent', fallback: '선택해주세요' },
+            { key: 'pref_help', summaryId: 'prefSummaryHelp', fallback: '선택해주세요' },
+            { key: 'pref_purpose', summaryId: 'prefSummaryPurpose', fallback: '선택해주세요' }
+        ];
+
+        var filledCount = 1; // 관심 있는 분야는 예시 기본값(미술, 창업, 영어)이 이미 설정된 상태로 시작
+
+        fields.forEach(function (field, idx) {
+            var stored = localStorage.getItem(field.key);
+            var el = document.getElementById(field.summaryId);
+            if (!el) return;
+
+            if (stored) {
+                var list = JSON.parse(stored);
+                if (list.length > 0) {
+                    el.textContent = list.join(', ');
+                    el.classList.add('filled');
+                    if (idx > 0) filledCount++;
+                    return;
+                }
+            }
+            if (idx > 0) {
+                el.textContent = field.fallback;
+                el.classList.remove('filled');
+            }
+        });
+
+        document.getElementById('prefProgressText').textContent = filledCount + '/4 설정됨';
+        document.getElementById('prefProgressFill').style.width = (filledCount / 4 * 100) + '%';
+    })();
+</script>
+
+</body>
+</html>

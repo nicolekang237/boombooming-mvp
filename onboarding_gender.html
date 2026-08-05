@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoomBooming - 성별 선택</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 온보딩 — 성별을 선택해 주세요 (Figma node 859:11 반영)
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        body { margin: 0; background-color: #000000; }
+
+        .gender__wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: 18px 24px 28px;
+        }
+
+        .gender__back {
+            background: transparent;
+            border: none;
+            padding: 6px;
+            cursor: pointer;
+            align-self: flex-start;
+        }
+
+        .gender__dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .gender__dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .gender__dot.is_active {
+            background: var(--color-primary-pink-active);
+        }
+
+        .gender__title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 40px;
+            line-height: 1.4;
+        }
+
+        .gender__subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        .gender__note {
+            text-align: center;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            margin-top: 18px;
+            line-height: 1.6;
+        }
+
+        .gender__options {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 40px;
+        }
+
+        .gender__option {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 20px 18px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .gender__option.is_selected {
+            border-color: var(--color-primary-pink-active);
+            background: rgba(255, 83, 121, 0.08);
+        }
+
+        .gender__radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gender__option.is_selected .gender__radio {
+            border-color: var(--color-primary-pink-active);
+        }
+
+        .gender__radio_dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--color-primary-pink-active);
+            display: none;
+        }
+
+        .gender__option.is_selected .gender__radio_dot {
+            display: block;
+        }
+
+        .gender__option_label {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .gender__spacer { flex: 1; }
+
+        .gender__btn {
+            width: 100%;
+            padding: 17px;
+            border-radius: 100px;
+            border: none;
+            background-color: var(--color-primary-pink-active);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 32px;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 온보딩 — 성별을 선택해 주세요
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="gender__wrapper">
+    <button class="gender__back" onclick="history.back();">
+        <img src="./assets/images/icon_arrow_back_32dp.svg" width="24" height="24">
+    </button>
+
+    <div class="gender__dots">
+        <div class="gender__dot"></div>
+        <div class="gender__dot"></div>
+        <div class="gender__dot is_active"></div>
+        <div class="gender__dot"></div>
+        <div class="gender__dot"></div>
+        <div class="gender__dot"></div>
+    </div>
+
+    <div class="gender__title">성별을<br>선택해 주세요.</div>
+    <div class="gender__subtitle">더 잘 맞는 콘텐츠와 인맥을 추천하기 위해 사용됩니다.</div>
+    <div class="gender__note">입력한 성별은 다른 사용자에게 공개되지 않으며,<br>프로필에도 표시되지 않습니다.</div>
+
+    <div class="gender__options" id="genderOptions">
+        <div class="gender__option" data-value="female" onclick="selectGender(this);">
+            <div class="gender__radio"><div class="gender__radio_dot"></div></div>
+            <div class="gender__option_label">여성</div>
+        </div>
+        <div class="gender__option" data-value="male" onclick="selectGender(this);">
+            <div class="gender__radio"><div class="gender__radio_dot"></div></div>
+            <div class="gender__option_label">남성</div>
+        </div>
+        <div class="gender__option" data-value="none" onclick="selectGender(this);">
+            <div class="gender__radio"><div class="gender__radio_dot"></div></div>
+            <div class="gender__option_label">선택하지 않음</div>
+        </div>
+    </div>
+
+    <div class="gender__spacer"></div>
+
+    <button class="gender__btn" onclick="goToNext();">다음</button>
+</div>
+
+<script>
+    function selectGender(el) {
+        document.querySelectorAll('.gender__option').forEach(function (o) { o.classList.remove('is_selected'); });
+        el.classList.add('is_selected');
+    }
+
+    function goToNext() {
+        location.href = './onboarding_interest.html';
+    }
+</script>
+
+</body>
+</html>

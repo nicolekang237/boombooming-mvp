@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관심 있는 분야 - BoomBooming</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 관심 있는 분야 — 추천 맞춤 설정 하위 (마이스위트 폴더 이미지 반영)
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        .btn__save_pref {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--color-primary-pink);
+            background: transparent;
+            padding: 0 4px;
+            line-height: 1;
+        }
+
+        .pref__badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 16px 20px 0;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .pref__question {
+            padding: 10px 20px 0;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.4;
+            color: #ffffff;
+        }
+
+        .pref__counter_row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 20px 12px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .pref__counter_num {
+            font-weight: 800;
+            color: var(--color-primary-pink);
+        }
+
+        .pref__selected_row {
+            padding: 0 20px 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pref__selected_row:empty {
+            padding: 0;
+        }
+
+        .pref__tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 140, 157, 0.14);
+            border: 1px solid rgba(255, 140, 157, 0.4);
+            border-radius: 100px;
+            padding: 8px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--color-primary-pink);
+        }
+
+        .pref__tag_remove {
+            cursor: pointer;
+            opacity: 0.8;
+            font-size: 12px;
+        }
+
+        .pref__divider {
+            margin: 16px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .pref__example_label {
+            padding: 0 20px 12px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .pref__chip_grid {
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .pref__chip {
+            padding: 9px 14px;
+            border-radius: 100px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.85);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .pref__chip.active {
+            background: var(--color-primary-pink);
+            border-color: var(--color-primary-pink);
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .pref__add_input_btn {
+            display: block;
+            width: calc(100% - 40px);
+            margin: 18px 20px 0;
+            padding: 12px;
+            text-align: center;
+            border-radius: 100px;
+            border: 1px dashed rgba(255, 140, 157, 0.5);
+            background: transparent;
+            color: var(--color-primary-pink);
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ■ 직접입력 모드
+        ---------------------------------------------------------------------- */
+        .pref__textarea_wrap {
+            padding: 4px 20px 0;
+        }
+
+        .pref__textarea {
+            width: 100%;
+            height: 96px;
+            padding: 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--color-text-primary);
+            font-size: 14px;
+            font-family: inherit;
+            line-height: 1.6;
+        }
+
+        .pref__textarea::placeholder {
+            color: rgba(255, 255, 255, 0.28);
+        }
+
+        .pref__textarea:focus {
+            outline: none;
+            border-color: rgba(255, 140, 157, 0.6);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .pref__tip_row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 22px 20px 12px;
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .pref__emoji_grid {
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px 6px;
+        }
+
+        .pref__emoji_item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 4px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .pref__emoji_item.active {
+            background: rgba(255, 140, 157, 0.16);
+            outline: 1px solid rgba(255, 140, 157, 0.5);
+        }
+
+        .pref__emoji_icon {
+            font-size: 20px;
+        }
+
+        .pref__emoji_label {
+            font-size: 11.5px;
+            color: rgba(255, 255, 255, 0.7);
+            white-space: nowrap;
+        }
+
+        .pref__bottom_spacer {
+            height: 100px;
+        }
+
+        .pref__bottom_bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 14px 20px calc(14px + env(safe-area-inset-bottom));
+            background: linear-gradient(to top, #000 60%, transparent);
+        }
+
+        .pref__save_btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 100px;
+            border: none;
+            background: var(--color-primary-pink);
+            color: #1a1a1a;
+            font-size: 15.5px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 관심 있는 분야
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="app__container app__bg_dark app__container_type_basic">
+    <header class="header header__bg_red header__type_basic">
+        <div class="topbar">
+            <button class="btn btn__size_medium" onclick="location.href='./recommend_settings.html';">
+                <img src="./assets/images/icon_arrow_back_32dp.svg" width="32" height="32">
+            </button>
+
+            <div class="title__main">관심 있는 분야</div>
+
+            <div class="iconbox__topbar">
+                <button class="btn__save_pref" onclick="savePref();">저장</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main__container main__container_type_basic">
+        <div class="main__content_wrapper">
+
+            <div class="pref__badge">🔒 비공개 · 나에게만 보이는 정보</div>
+
+            <div class="pref__question">더 관심 있는 주제를 알려주시면<br>관련 사람과 영상을 더 잘 추천해드려요</div>
+
+            <!-- ▣ 직접입력 모드 : 텍스트 입력 -->
+            <div class="pref__textarea_wrap" id="interestTextareaWrap" style="display:none;">
+                <textarea class="pref__textarea" id="interestFreeInput" placeholder="관심 있는 분야를 입력해 주세요" onkeydown="if(event.key==='Enter'){event.preventDefault(); addFreeInterest();}"></textarea>
+            </div>
+
+            <div class="pref__selected_row" id="interestSelectedRow"></div>
+
+            <div class="pref__counter_row">
+                <span id="interestCounterLabel">최대 3개 선택</span>
+                <span><span class="pref__counter_num" id="interestCounterNum">3</span>/3</span>
+            </div>
+
+            <!-- ▣ 칩 선택 모드 -->
+            <div id="interestChipMode">
+                <div class="pref__example_label">관심사 예시</div>
+                <div class="pref__chip_grid" id="interestChipGrid"></div>
+            </div>
+
+            <!-- ▣ 직접입력 모드 : 이모지 예시 -->
+            <div id="interestEmojiMode" style="display:none;">
+                <div class="pref__tip_row">💡 예시로 참고해보세요</div>
+                <div class="pref__emoji_grid" id="interestEmojiGrid"></div>
+            </div>
+
+            <button class="pref__add_input_btn" id="interestToggleBtn" onclick="toggleInterestMode();">+ 직접입력</button>
+
+            <div class="pref__bottom_spacer"></div>
+        </div>
+    </main>
+
+    <div class="pref__bottom_bar">
+        <button class="pref__save_btn" onclick="savePref();">저장하기</button>
+    </div>
+</div>
+
+<script>
+    var MAX_INTEREST = 3;
+    var EXAMPLES = ['미술', '창업', '영어', '사진', '여행', '마케팅', '운동', '요리', '음악', '패션', '영화', '독서', 'IT', 'AI', '디자인', '개발', '뷰티', '명상', '심리', '글쓰기', '브랜딩', '투자', '비즈니스', '육아', '반려동물', '봉사활동', '요가', '댄스', '와인', '커피'];
+    var EMOJI_MAP = { '미술': '🎨', '창업': '🚀', '영어': '🇺🇸', '사진': '📷', '여행': '✈️', '마케팅': '📣', '운동': '🏃', '요리': '🍳', '음악': '🎵', '패션': '👗', '영화': '🎬', '독서': '📚', 'IT': '💻', 'AI': '🤖', '디자인': '🖌️', '개발': '🔧', '뷰티': '💄', '명상': '🧘', '심리': '🧠', '글쓰기': '✍️', '브랜딩': '🏷️', '투자': '💰', '비즈니스': '💼', '육아': '👶', '반려동물': '🐶', '봉사활동': '🤝', '요가': '🧘‍♀️', '댄스': '💃', '와인': '🍷', '커피': '☕' };
+
+    var selected = JSON.parse(localStorage.getItem('pref_interest') || '["미술","창업","영어"]');
+    var mode = 'chip'; // 'chip' | 'free'
+
+    function renderSelected() {
+        var row = document.getElementById('interestSelectedRow');
+        row.innerHTML = '';
+        selected.forEach(function (item) {
+            var tag = document.createElement('span');
+            tag.className = 'pref__tag';
+            tag.innerHTML = item + ' <span class="pref__tag_remove" onclick="removeInterest(\'' + item.replace(/'/g, "\\'") + '\')">✕</span>';
+            row.appendChild(tag);
+        });
+        document.getElementById('interestCounterNum').textContent = selected.length;
+    }
+
+    function renderChipGrid() {
+        var grid = document.getElementById('interestChipGrid');
+        grid.innerHTML = '';
+        EXAMPLES.forEach(function (item) {
+            var chip = document.createElement('div');
+            chip.className = 'pref__chip' + (selected.indexOf(item) > -1 ? ' active' : '');
+            chip.textContent = item;
+            chip.onclick = function () { toggleInterest(item); };
+            grid.appendChild(chip);
+        });
+    }
+
+    function renderEmojiGrid() {
+        var grid = document.getElementById('interestEmojiGrid');
+        grid.innerHTML = '';
+        EXAMPLES.forEach(function (item) {
+            var cell = document.createElement('div');
+            cell.className = 'pref__emoji_item' + (selected.indexOf(item) > -1 ? ' active' : '');
+            cell.innerHTML = '<div class="pref__emoji_icon">' + (EMOJI_MAP[item] || '✨') + '</div><div class="pref__emoji_label">' + item + '</div>';
+            cell.onclick = function () { toggleInterest(item); };
+            grid.appendChild(cell);
+        });
+    }
+
+    function toggleInterest(item) {
+        var idx = selected.indexOf(item);
+        if (idx > -1) {
+            selected.splice(idx, 1);
+        } else {
+            if (selected.length >= MAX_INTEREST) return;
+            selected.push(item);
+        }
+        renderAll();
+    }
+
+    function removeInterest(item) {
+        var idx = selected.indexOf(item);
+        if (idx > -1) selected.splice(idx, 1);
+        renderAll();
+    }
+
+    function addFreeInterest() {
+        var input = document.getElementById('interestFreeInput');
+        var val = input.value.trim();
+        if (!val || selected.indexOf(val) > -1 || selected.length >= MAX_INTEREST) return;
+        selected.push(val);
+        input.value = '';
+        renderAll();
+    }
+
+    function renderAll() {
+        renderSelected();
+        renderChipGrid();
+        renderEmojiGrid();
+    }
+
+    function toggleInterestMode() {
+        mode = (mode === 'chip') ? 'free' : 'chip';
+        document.getElementById('interestChipMode').style.display = (mode === 'chip') ? '' : 'none';
+        document.getElementById('interestEmojiMode').style.display = (mode === 'free') ? '' : 'none';
+        document.getElementById('interestTextareaWrap').style.display = (mode === 'free') ? '' : 'none';
+        document.getElementById('interestToggleBtn').textContent = (mode === 'free') ? '← 목록에서 선택' : '+ 직접입력';
+    }
+
+    function savePref() {
+        localStorage.setItem('pref_interest', JSON.stringify(selected));
+        location.href = './recommend_settings.html';
+    }
+
+    renderAll();
+</script>
+
+</body>
+</html>

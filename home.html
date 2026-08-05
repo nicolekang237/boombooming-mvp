@@ -114,6 +114,27 @@
         </div>
     </header>
 
+    <!-- ▣ 첫 진입 스와이프 튜토리얼 오버레이 (마이스위트 폴더 이미지 반영) -->
+    <div class="swipe__tutorial" id="swipe-tutorial">
+        <div class="swipe__tutorial_text">⇄ 영상을 스와이프 해 보세요.</div>
+
+        <div class="swipe__tutorial_arrow is_left">
+            <svg width="70" height="56" viewBox="0 0 70 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M62 12 C40 12, 20 20, 10 30" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <path d="M10 30 L21 25 M10 30 L17 40" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+            <div class="swipe__tutorial_arrow_label">다음 영상 ♡</div>
+        </div>
+
+        <div class="swipe__tutorial_arrow is_right">
+            <svg width="70" height="56" viewBox="0 0 70 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 12 C30 12, 50 20, 60 30" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                <path d="M60 30 L49 25 M60 30 L53 40" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+            <div class="swipe__tutorial_arrow_label">인맥 신청 ♡</div>
+        </div>
+    </div>
+
     <!--
     ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
 
@@ -965,6 +986,61 @@
         color: rgba(255, 255, 255, 0.45);
         cursor: pointer;
     }
+
+    /* ■ 첫 진입 스와이프 튜토리얼 오버레이 (마이스위트 폴더 이미지 반영, ChatGPT Image 04_48_09)
+       최초 1회만 노출 — 손가락 제스처는 그대로 통과되도록 pointer-events: none. */
+    .swipe__tutorial {
+        position: fixed;
+        inset: 0;
+        z-index: 9500;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .swipe__tutorial.is_visible {
+        opacity: 1;
+    }
+
+    .swipe__tutorial_text {
+        position: absolute;
+        top: 27%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 88%;
+        text-align: center;
+        font-family: 'Lobster', cursive;
+        font-size: 22px;
+        color: #ffffff;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    }
+
+    .swipe__tutorial_arrow {
+        position: absolute;
+        top: 52%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .swipe__tutorial_arrow.is_left { left: 6%; }
+    .swipe__tutorial_arrow.is_right { right: 6%; align-items: flex-end; }
+
+    .swipe__tutorial_arrow svg {
+        filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6));
+    }
+
+    .swipe__tutorial_arrow_label {
+        font-size: 19px;
+        font-weight: 700;
+        font-family: 'Lobster', cursive;
+        color: #ffffff;
+        text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+        padding-bottom: 3px;
+        border-bottom: 2px solid #ffffff;
+        white-space: nowrap;
+    }
 </style>
 
 <script>
@@ -984,6 +1060,25 @@ document.addEventListener("DOMContentLoaded", function() {
     cardArray.forEach(function(card, index) {
         card.style.zIndex = cards.length - index;
     });
+
+    /* ──────────────────────────────────────────────
+     ▩ 첫 진입 스와이프 튜토리얼 — 최초 1회만 노출 (localStorage 플래그)
+       손가락 제스처가 시작되거나(panstart) 일정 시간이 지나면 자동으로 사라짐.
+    ────────────────────────────────────────────── */
+    var swipeTutorial = document.getElementById('swipe-tutorial');
+    var swipeTutorialHideTimer = null;
+    function dismissSwipeTutorial() {
+        if (!swipeTutorial) return;
+        swipeTutorial.classList.remove('is_visible');
+        clearTimeout(swipeTutorialHideTimer);
+    }
+    if (swipeTutorial && !localStorage.getItem('bbm_swipeTutorialSeen')) {
+        try { localStorage.setItem('bbm_swipeTutorialSeen', '1'); } catch (e) { /* 무시 */ }
+        requestAnimationFrame(function () {
+            swipeTutorial.classList.add('is_visible');
+        });
+        swipeTutorialHideTimer = setTimeout(dismissSwipeTutorial, 4200);
+    }
 
     /* ──────────────────────────────────────────────
      ▩ 상단 헤더 탭하면 잠깐 나타났다 사라짐 (2026-07-16 사장님 수정지시 1-1/1-2, 유튜브 쇼츠 참고)
@@ -1320,6 +1415,7 @@ document.addEventListener("DOMContentLoaded", function() {
         hammer.get('pan').set({ direction: Hammer.DIRECTION_HORIZONTAL });
 
         hammer.on('pan', function(ev) {
+            dismissSwipeTutorial();
             if (!card.classList.contains('moving')) {
                 card.classList.add('moving');
             }

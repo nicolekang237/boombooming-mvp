@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoomBooming - 가입 연령 제한</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 온보딩 — 만 14세 미만 가입 제한 안내 (Figma node 859:6 반영)
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        body { margin: 0; background-color: #000000; }
+
+        .agegate__wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: 18px 24px 28px;
+        }
+
+        .agegate__back { background: transparent; border: none; padding: 6px; cursor: pointer; align-self: flex-start; }
+
+        .agegate__dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+        .agegate__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+        .agegate__dot.is_active { background: var(--color-primary-pink-active); }
+
+        .agegate__title { text-align: center; font-size: 22px; font-weight: 800; color: #ffffff; margin-top: 60px; line-height: 1.4; }
+        .agegate__desc { text-align: center; font-size: 13px; color: rgba(255,255,255,0.55); margin-top: 16px; line-height: 1.7; }
+
+        .agegate__cake { text-align: center; font-size: 56px; margin-top: 40px; }
+
+        .agegate__spacer { flex: 1; }
+
+        .agegate__btn {
+            width: 100%;
+            padding: 17px;
+            border-radius: 100px;
+            border: none;
+            background-color: var(--color-primary-pink-active);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 온보딩 — 만 14세 미만 가입 제한 안내
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="agegate__wrapper">
+    <button class="agegate__back" onclick="history.back();">
+        <img src="./assets/images/icon_arrow_back_32dp.svg" width="24" height="24">
+    </button>
+
+    <div class="agegate__dots">
+        <div class="agegate__dot"></div>
+        <div class="agegate__dot"></div>
+        <div class="agegate__dot"></div>
+        <div class="agegate__dot is_active"></div>
+        <div class="agegate__dot"></div>
+        <div class="agegate__dot"></div>
+        <div class="agegate__dot"></div>
+    </div>
+
+    <div class="agegate__title">아직 붐부밍에<br>가입할 수 있는 나이가 아니에요.</div>
+    <div class="agegate__desc">붐부밍은 만 14세 이상부터 이용할 수 있습니다.<br>안전한 서비스 이용을 위한 기준이니 양해해 주세요.</div>
+
+    <div class="agegate__cake">🎂</div>
+
+    <div class="agegate__spacer"></div>
+
+    <button class="agegate__btn" onclick="history.back();">확인</button>
+</div>
+
+</body>
+</html>

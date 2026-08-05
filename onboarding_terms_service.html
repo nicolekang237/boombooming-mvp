@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoomBooming - 이용약관</title>
+
+    <link rel="stylesheet" href="./css/common.css"><!-- Common CSS -->
+    <link rel="stylesheet" href="./css/main.css"><!-- Main CSS -->
+
+    <style>
+        /*
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+
+        ▩ 온보딩 — 이용약관 상세 (Figma node 859:8 반영)
+
+        ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■
+        */
+
+        body { margin: 0; background-color: #000000; }
+
+        .tdoc__wrapper {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+            padding: 18px 24px 28px;
+        }
+
+        .tdoc__back { background: transparent; border: none; padding: 6px; cursor: pointer; align-self: flex-start; }
+
+        .tdoc__dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+        .tdoc__dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+        .tdoc__dot.is_active { background: var(--color-primary-pink-active); }
+
+        .tdoc__head_row { display: flex; align-items: center; gap: 10px; margin-top: 28px; }
+        .tdoc__required_badge {
+            font-size: 11px; font-weight: 800; color: var(--color-primary-pink-active);
+            background: rgba(255,83,121,0.14); padding: 3px 8px; border-radius: 5px; flex-shrink: 0;
+        }
+        .tdoc__title { font-size: 20px; font-weight: 800; color: #ffffff; }
+        .tdoc__subtitle { font-size: 12.5px; color: rgba(255,255,255,0.45); margin-top: 8px; }
+
+        .tdoc__body {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.03);
+            max-height: 55vh;
+            overflow-y: auto;
+        }
+
+        .tdoc__article { margin-bottom: 16px; }
+        .tdoc__article:last-child { margin-bottom: 0; }
+        .tdoc__article_title { font-size: 13.5px; font-weight: 800; color: #ffffff; margin-bottom: 5px; }
+        .tdoc__article_body { font-size: 12.5px; color: rgba(255,255,255,0.55); line-height: 1.7; }
+
+        .tdoc__spacer { flex: 1; }
+
+        .tdoc__btn {
+            width: 100%;
+            padding: 17px;
+            border-radius: 100px;
+            border: none;
+            background-color: var(--color-primary-pink-active);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 22px;
+        }
+    </style>
+</head>
+<body>
+
+<!--
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+
+▩ 온보딩 — 이용약관 상세
+
+▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨▨
+-->
+<div class="tdoc__wrapper">
+    <button class="tdoc__back" onclick="history.back();">
+        <img src="./assets/images/icon_arrow_back_32dp.svg" width="24" height="24">
+    </button>
+
+    <div class="tdoc__dots">
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot is_active"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+        <div class="tdoc__dot"></div>
+    </div>
+
+    <div class="tdoc__head_row">
+        <span class="tdoc__required_badge">필수</span>
+        <span class="tdoc__title">이용약관</span>
+    </div>
+    <div class="tdoc__subtitle">붐부밍 서비스 이용을 위한 기본 약관입니다.</div>
+
+    <div class="tdoc__body">
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제1조 목적</div>
+            <div class="tdoc__article_body">이 약관은 붐부밍 서비스의 이용 조건, 회원의 권리와 의무, 기타 필요한 사항을 정하는 것을 목적으로 합니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제2조 회원가입</div>
+            <div class="tdoc__article_body">회원은 진실한 정보를 입력하여 가입해야 하며, 타인의 정보를 사용할 수 없습니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제3조 서비스 이용</div>
+            <div class="tdoc__article_body">회원은 붐부밍에서 영상 업로드, 인맥 신청, 채팅 등의 서비스를 이용할 수 있습니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제4조 회원 콘텐츠</div>
+            <div class="tdoc__article_body">회원이 업로드한 영상, 프로필, 채팅 등은 관련 법령과 운영정책을 준수해야 합니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제5조 금지행위</div>
+            <div class="tdoc__article_body">사칭, 명예 훼손, 타인 괴롭힘, 스팸, 불법·유해 콘텐츠 게시 등은 금지됩니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제6조 서비스 제한</div>
+            <div class="tdoc__article_body">약관 위반 시 서비스 이용을 제한할 수 있으며, 일부 기능 제한 또는 계정 이용이 정지될 수 있습니다.</div>
+        </div>
+        <div class="tdoc__article">
+            <div class="tdoc__article_title">제7조 기타</div>
+            <div class="tdoc__article_body">자세한 사항 및 관련 세부 내용은 별도의 '이용약관 페이지'에서 확인할 수 있습니다.</div>
+        </div>
+    </div>
+
+    <div class="tdoc__spacer"></div>
+
+    <button class="tdoc__btn" onclick="location.href='./onboarding_terms.html';">동의하고 돌아가기</button>
+</div>
+
+</body>
+</html>
