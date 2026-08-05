@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자막 추가 - BoomBooming</title>
+
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/main.css">
+
+    <style>
+        /*
+        ▩ 업로드 — 자막 추가 (수동 타임라인 배치)
+        ▩ AI STT 없이 사용자가 직접 텍스트를 입력하고 타임라인에서 위치/길이를 조정하는 방식.
+        ▩ upload_trim.html의 드래그 핸들 타임라인 패턴을 재사용/확장.
+        */
+
+        .cap__preview_area {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            max-height: 42vh;
+            background-color: #000000;
+            background-size: cover;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        .cap__play_btn {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            background: transparent;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .cap__play_btn img {
+            opacity: 0.9;
+        }
+
+        .cap__time_badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 2;
+        }
+
+        /* 현재 시점의 자막 미리보기 — 실제 재생 화면에서 보일 위치 */
+        .cap__live_subtitle {
+            position: absolute;
+            left: 16px;
+            right: 16px;
+            bottom: 22px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 8px;
+            padding: 6px 10px;
+            display: none;
+            z-index: 2;
+        }
+
+        .cap__live_subtitle.show {
+            display: block;
+        }
+
+        .cap__panel {
+            background-color: var(--color-gray-900);
+            padding: 16px 20px 24px;
+        }
+
+        .cap__panel_head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .cap__panel_title {
+            font-size: 13px;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .cap__add_btn {
+            padding: 6px 14px;
+            border-radius: 100px;
+            border: none;
+            background-color: var(--color-primary-pink-active);
+            color: #ffffff;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* 타임라인 트랙 */
+        .cap__timeline {
+            position: relative;
+            height: 56px;
+            border-radius: 8px;
+            background: repeating-linear-gradient(90deg, #2c2c2c 0 40px, #383838 40px 80px);
+            touch-action: none;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .cap__playhead {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ffffff;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .cap__block {
+            position: absolute;
+            top: 6px;
+            bottom: 6px;
+            min-width: 14px;
+            border-radius: 5px;
+            background: rgba(255, 61, 113, 0.32);
+            border: 1.5px solid var(--color-primary-pink-active);
+            display: flex;
+            align-items: center;
+            padding: 0 6px;
+            overflow: hidden;
+            cursor: grab;
+            z-index: 3;
+        }
+
+        .cap__block.is_selected {
+            background: rgba(255, 61, 113, 0.5);
+            box-shadow: 0 0 0 2px #ffffff inset;
+        }
+
+        .cap__block_label {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #ffffff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            pointer-events: none;
+        }
+
+        .cap__block_handle {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 10px;
+            cursor: ew-resize;
+            z-index: 4;
+        }
+
+        .cap__block_handle.left { left: 0; }
+        .cap__block_handle.right { right: 0; }
+
+        .cap__hint {
+            margin-top: 10px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.4);
+            text-align: center;
+        }
+
+        /* 선택된 블록 액션 */
+        .cap__selected_actions {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .cap__selected_actions.show {
+            display: flex;
+        }
+
+        .cap__selected_text {
+            flex: 1;
+            font-size: 13px;
+            color: #ffffff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cap__selected_btn {
+            flex-shrink: 0;
+            padding: 7px 12px;
+            border-radius: 100px;
+            border: none;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cap__selected_btn.edit {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .cap__selected_btn.delete {
+            background: rgba(255, 107, 107, 0.18);
+            color: var(--color-error);
+        }
+
+        /* 자막 리스트 */
+        .cap__list {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 20vh;
+            overflow-y: auto;
+        }
+
+        .cap__list_empty {
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, 0.35);
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .cap__list_item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            cursor: pointer;
+        }
+
+        .cap__list_item.is_selected {
+            background: rgba(255, 61, 113, 0.14);
+            border: 1px solid rgba(255, 61, 113, 0.4);
+        }
+
+        .cap__list_time {
+            flex-shrink: 0;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--color-primary-pink-active);
+            width: 78px;
+        }
+
+        .cap__list_text {
+            flex: 1;
+            font-size: 13px;
+            color: #ffffff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .cap__next_btn {
+            width: 100%;
+            margin-top: 18px;
+            padding: 15px;
+            border-radius: 100px;
+            border: none;
+            background-color: var(--color-primary-pink-active);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app__container app__bg_white app__container_type_basic">
+    <header class="header header__bg_black header__type_basic">
+        <div class="topbar">
+            <button class="btn btn__size_medium" onclick="history.back();">
+                <img src="./assets/images/icon_arrow_back_32dp.svg" width="24" height="24">
+            </button>
+            <div class="title__main" style="color: #eee; font-size: 16px;">자막 추가</div>
+            <div class="iconbox__topbar" style="width: 42px;"></div>
+        </div>
+    </header>
+
+    <main class="main__container main__container_type_basic" style="padding: 0;">
+        <div class="cap__preview_area" id="capPreview" style="background-image: url('./assets/images/sample_myvideo_1.png');">
+            <button class="cap__play_btn" id="capPlayBtn" onclick="togglePlay();">
+                <img id="capPlayIcon" src="./assets/images/icon_play.png" width="52" height="52">
+                <span id="capPauseIcon" style="display:none; font-size:44px; color:#fff; line-height:1;">⏸</span>
+            </button>
+            <div class="cap__time_badge" id="capTimeBadge">0:00 / 0:30</div>
+            <div class="cap__live_subtitle" id="capLiveSubtitle"></div>
+        </div>
+
+        <div class="cap__panel">
+            <div class="cap__panel_head">
+                <div class="cap__panel_title">자막 타임라인 · 빈 곳을 눌러 추가하세요</div>
+                <button class="cap__add_btn" onclick="addCaptionAtPlayhead();">+ 자막 추가</button>
+            </div>
+
+            <div class="cap__timeline" id="capTimeline">
+                <div class="cap__playhead" id="capPlayhead"></div>
+            </div>
+
+            <div class="cap__hint">블록을 끌어서 위치를, 양 끝을 끌어서 길이를 조정하세요</div>
+
+            <div class="cap__selected_actions" id="capSelectedActions">
+                <div class="cap__selected_text" id="capSelectedText"></div>
+                <button class="cap__selected_btn edit" onclick="editSelected();">수정</button>
+                <button class="cap__selected_btn delete" onclick="deleteSelected();">삭제</button>
+            </div>
+
+            <div class="cap__list" id="capList"></div>
+
+            <button class="cap__next_btn" onclick="confirmCaptions();">다음</button>
+        </div>
+    </main>
+</div>
+
+<script>
+    // 데모: 원본 영상 길이 30초 가정 — 실제로는 선택된 파일의 메타데이터에서 읽어와야 함
+    var SOURCE_DURATION = 30;
+    var DEFAULT_CAPTION_LEN = 2.5;
+
+    var captions = []; // { id, text, start, end }
+    var nextId = 1;
+    var selectedId = null;
+    var playheadTime = 0;
+    var isPlaying = false;
+    var playTimer = null;
+
+    var timeline = document.getElementById('capTimeline');
+    var playhead = document.getElementById('capPlayhead');
+
+    function formatTime(sec) {
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return m + ':' + String(s).padStart(2, '0');
+    }
+
+    function ratioToTime(ratio) { return ratio * SOURCE_DURATION; }
+    function timeToRatio(t) { return t / SOURCE_DURATION; }
+
+    /* ── 재생(플레이헤드 애니메이션) ── */
+    function togglePlay() {
+        isPlaying = !isPlaying;
+        document.getElementById('capPlayIcon').style.display = isPlaying ? 'none' : '';
+        document.getElementById('capPauseIcon').style.display = isPlaying ? '' : 'none';
+
+        if (isPlaying) {
+            playTimer = setInterval(function () {
+                playheadTime += 0.1;
+                if (playheadTime >= SOURCE_DURATION) {
+                    playheadTime = 0;
+                }
+                renderPlayhead();
+            }, 100);
+        } else {
+            clearInterval(playTimer);
+        }
+    }
+
+    function renderPlayhead() {
+        var ratio = timeToRatio(playheadTime);
+        playhead.style.left = (ratio * timeline.clientWidth) + 'px';
+        document.getElementById('capTimeBadge').textContent = formatTime(playheadTime) + ' / ' + formatTime(SOURCE_DURATION);
+
+        var active = captions.find(function (c) { return playheadTime >= c.start && playheadTime <= c.end; });
+        var liveEl = document.getElementById('capLiveSubtitle');
+        if (active) {
+            liveEl.textContent = active.text;
+            liveEl.classList.add('show');
+        } else {
+            liveEl.classList.remove('show');
+        }
+    }
+
+    /* ── 타임라인 빈 공간 탭 → 재생헤드 이동 (블록/핸들 클릭은 별도 처리) ── */
+    timeline.addEventListener('click', function (e) {
+        if (e.target !== timeline) return; // 블록/핸들 클릭은 무시
+        var rect = timeline.getBoundingClientRect();
+        var ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+        playheadTime = ratioToTime(ratio);
+        renderPlayhead();
+    });
+
+    /* ── 자막 추가 ── */
+    function addCaptionAtPlayhead() {
+        var text = prompt('자막 내용을 입력해 주세요');
+        if (!text || !text.trim()) return;
+
+        var start = playheadTime;
+        var end = Math.min(start + DEFAULT_CAPTION_LEN, SOURCE_DURATION);
+        if (end - start < 0.5) start = Math.max(0, end - DEFAULT_CAPTION_LEN);
+
+        var cap = { id: nextId++, text: text.trim(), start: start, end: end };
+        captions.push(cap);
+        selectedId = cap.id;
+        renderAll();
+    }
+
+    /* ── 선택된 블록 수정/삭제 ── */
+    function getSelected() {
+        return captions.find(function (c) { return c.id === selectedId; });
+    }
+
+    function editSelected() {
+        var cap = getSelected();
+        if (!cap) return;
+        var text = prompt('자막 내용을 수정해 주세요', cap.text);
+        if (text === null) return;
+        if (!text.trim()) { deleteSelected(); return; }
+        cap.text = text.trim();
+        renderAll();
+    }
+
+    function deleteSelected() {
+        captions = captions.filter(function (c) { return c.id !== selectedId; });
+        selectedId = null;
+        renderAll();
+    }
+
+    function selectCaption(id) {
+        selectedId = id;
+        renderAll();
+    }
+
+    /* ── 블록 드래그(이동) / 핸들 드래그(길이 조정) ── */
+    function startDrag(mode, cap, startClientX) {
+        var rect = timeline.getBoundingClientRect();
+        var startTime = cap.start;
+        var endTime = cap.end;
+        var duration = endTime - startTime;
+        var moved = false;
+
+        function clientXToTime(clientX) {
+            var ratio = Math.min(Math.max((clientX - rect.left) / rect.width, 0), 1);
+            return ratioToTime(ratio);
+        }
+
+        function onMove(clientX) {
+            if (Math.abs(clientX - startClientX) > 2) moved = true;
+            var t = clientXToTime(clientX);
+
+            if (mode === 'move') {
+                var deltaRatio = (clientX - startClientX) / rect.width;
+                var delta = deltaRatio * SOURCE_DURATION;
+                var newStart = Math.min(Math.max(startTime + delta, 0), SOURCE_DURATION - duration);
+                cap.start = newStart;
+                cap.end = newStart + duration;
+            } else if (mode === 'left') {
+                cap.start = Math.min(Math.max(t, 0), cap.end - 0.4);
+            } else if (mode === 'right') {
+                cap.end = Math.max(Math.min(t, SOURCE_DURATION), cap.start + 0.4);
+            }
+            renderTimeline();
+        }
+
+        function onMouseMove(ev) { onMove(ev.clientX); }
+        function onTouchMove(ev) { onMove(ev.touches[0].clientX); ev.preventDefault(); }
+        function cleanup() {
+            document.removeEventListener('mousemove', onMouseMove);
+            document.removeEventListener('mouseup', onMouseUp);
+            document.removeEventListener('touchmove', onTouchMove);
+            document.removeEventListener('touchend', onMouseUp);
+            if (!moved) selectCaption(cap.id); else renderAll();
+        }
+        function onMouseUp() { cleanup(); }
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+        document.addEventListener('touchmove', onTouchMove, { passive: false });
+        document.addEventListener('touchend', onMouseUp);
+    }
+
+    /* ── 타임라인(블록) 렌더링 ── */
+    function renderTimeline() {
+        // 기존 블록 DOM 제거 (재생헤드 제외)
+        Array.prototype.slice.call(timeline.querySelectorAll('.cap__block')).forEach(function (el) { el.remove(); });
+
+        captions.forEach(function (cap) {
+            var block = document.createElement('div');
+            block.className = 'cap__block' + (cap.id === selectedId ? ' is_selected' : '');
+            var leftPx = timeToRatio(cap.start) * timeline.clientWidth;
+            var widthPx = timeToRatio(cap.end - cap.start) * timeline.clientWidth;
+            block.style.left = leftPx + 'px';
+            block.style.width = Math.max(widthPx, 14) + 'px';
+
+            var label = document.createElement('div');
+            label.className = 'cap__block_label';
+            label.textContent = cap.text;
+            block.appendChild(label);
+
+            var handleL = document.createElement('div');
+            handleL.className = 'cap__block_handle left';
+            block.appendChild(handleL);
+            var handleR = document.createElement('div');
+            handleR.className = 'cap__block_handle right';
+            block.appendChild(handleR);
+
+            block.addEventListener('mousedown', function (e) { e.stopPropagation(); startDrag('move', cap, e.clientX); });
+            block.addEventListener('touchstart', function (e) { e.stopPropagation(); startDrag('move', cap, e.touches[0].clientX); }, { passive: true });
+            handleL.addEventListener('mousedown', function (e) { e.stopPropagation(); startDrag('left', cap, e.clientX); });
+            handleL.addEventListener('touchstart', function (e) { e.stopPropagation(); startDrag('left', cap, e.touches[0].clientX); }, { passive: true });
+            handleR.addEventListener('mousedown', function (e) { e.stopPropagation(); startDrag('right', cap, e.clientX); });
+            handleR.addEventListener('touchstart', function (e) { e.stopPropagation(); startDrag('right', cap, e.touches[0].clientX); }, { passive: true });
+
+            timeline.appendChild(block);
+        });
+
+        renderPlayhead();
+    }
+
+    /* ── 하단 리스트 + 선택 액션 렌더링 ── */
+    function renderList() {
+        var listEl = document.getElementById('capList');
+        var sorted = captions.slice().sort(function (a, b) { return a.start - b.start; });
+
+        if (sorted.length === 0) {
+            listEl.innerHTML = '<div class="cap__list_empty">아직 추가된 자막이 없어요. 위 "+ 자막 추가" 버튼을 눌러보세요.</div>';
+        } else {
+            listEl.innerHTML = '';
+            sorted.forEach(function (cap) {
+                var item = document.createElement('div');
+                item.className = 'cap__list_item' + (cap.id === selectedId ? ' is_selected' : '');
+                item.onclick = function () { selectCaption(cap.id); };
+
+                var time = document.createElement('div');
+                time.className = 'cap__list_time';
+                time.textContent = formatTime(cap.start) + '-' + formatTime(cap.end);
+                item.appendChild(time);
+
+                var text = document.createElement('div');
+                text.className = 'cap__list_text';
+                text.textContent = cap.text;
+                item.appendChild(text);
+
+                listEl.appendChild(item);
+            });
+        }
+
+        var actions = document.getElementById('capSelectedActions');
+        var cap = getSelected();
+        if (cap) {
+            actions.classList.add('show');
+            document.getElementById('capSelectedText').textContent = formatTime(cap.start) + '-' + formatTime(cap.end) + '  ' + cap.text;
+        } else {
+            actions.classList.remove('show');
+        }
+    }
+
+    function renderAll() {
+        renderTimeline();
+        renderList();
+    }
+
+    window.addEventListener('resize', renderAll);
+    renderAll();
+
+    /* ── 다음 단계로 ── */
+    function confirmCaptions() {
+        try {
+            sessionStorage.setItem('uploadCaptions', JSON.stringify(captions));
+        } catch (err) { /* 세션 스토리지 사용 불가 시 무시 */ }
+        location.href = './upload_details.html';
+    }
+</script>
+
+</body>
+</html>
